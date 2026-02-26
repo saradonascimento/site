@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sara do Nascimento — Escritora, ilustradora e criadora de conteúdo. Transformo dor em graça.">
+<meta property="og:title" content="Sara do Nascimento">
+<meta property="og:description" content="Escritora, ilustradora e criadora de conteúdo. 25 cirurgias, dois livros, uma fé absurda.">
+<meta property="og:type" content="website">
+<title>Sara do Nascimento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #B85C6E;
+    --rose-deep: #8B3A4A;
+    --rose-pale: #F2E4E7;
+    --rose-blush: #F9F0F2;
+    --ink: #1C1410;
+    --warm-gray: #6B5C58;
+    --cream: #FAF6F3;
+    --gold: #C9A96E;
+    --parchment: #EDE4D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(184,92,110,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 10%, rgba(201,169,110,0.08) 0%, transparent 45%);
+    pointer-events: none;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    .hero-text { padding: 80px 28px 40px; order: 2; }
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.0;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--rose);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(250,246,243,0.6);
+    max-width: 400px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-desc strong { color: var(--cream); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--rose);
+    color: white;
+    border: 2px solid var(--rose);
+  }
+
+  .btn-primary:hover {
+    background: var(--rose-deep);
+    border-color: var(--rose-deep);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(250,246,243,0.2);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (max-width: 768px) {
+    .hero-image { height: 340px; order: 1; }
+  }
+
+  .hero-image-inner {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #2A1A1A 0%, #1C1410 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-image-placeholder {
+    text-align: center;
+    padding: 40px;
+  }
+
+  .hero-image-placeholder .monogram {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 700;
+    color: rgba(184,92,110,0.15);
+    line-height: 1;
+    letter-spacing: -4px;
+  }
+
+  .hero-image-note {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(250,246,243,0.2);
+    margin-top: 16px;
+  }
+
+  /* ── SOBRE ── */
+  .sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--parchment);
+  }
+
+  @media (max-width: 768px) { .sobre { grid-template-columns: 1fr; } }
+
+  .sobre-text {
+    padding: 80px 60px;
+  }
+
+  @media (max-width: 768px) { .sobre-text { padding: 60px 28px; } }
+
+  .sobre-quote {
+    background: var(--ink);
+    padding: 80px 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) { .sobre-quote { padding: 60px 28px; } }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 28px;
+  }
+
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .body-text {
+    font-size: 15px;
+    color: var(--warm-gray);
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .body-text strong { color: var(--ink); font-weight: 500; }
+
+  .quote-block {
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 100px;
+    color: var(--rose);
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: -20px;
+    display: block;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.65;
+  }
+
+  .quote-author {
+    margin-top: 24px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── NÚMEROS ── */
+  .numeros {
+    background: var(--cream);
+    padding: 80px 60px;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) { .numeros { padding: 60px 28px; } }
+
+  .numeros-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    max-width: 760px;
+    margin: 48px auto 0;
+    background: var(--parchment);
+  }
+
+  @media (max-width: 560px) { .numeros-grid { grid-template-columns: 1fr; } }
+
+  .numero-card {
+    background: var(--cream);
+    padding: 40px 28px;
+    transition: background 0.2s;
+  }
+
+  .numero-card:hover { background: var(--rose-blush); }
+
+  .numero-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .numero-label {
+    font-size: 12px;
+    color: var(--warm-gray);
+    letter-spacing: 1px;
+  }
+
+  /* ── LIVROS ── */
+  .livros {
+    background: var(--ink);
+    padding: 80px 60px;
+  }
+
+  @media (max-width: 768px) { .livros { padding: 60px 28px; } }
+
+  .livros-inner { max-width: 860px; margin: 0 auto; }
+
+  .livros-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-top: 48px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  @media (max-width: 560px) { .livros-grid { grid-template-columns: 1fr; } }
+
+  .livro-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 36px;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .livro-card:hover { background: rgba(184,92,110,0.1); }
+
+  .livro-tag {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .livro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .livro-desc {
+    font-size: 14px;
+    color: rgba(250,246,243,0.5);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .livro-link {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .livro-link::after { content: '→'; transition: transform 0.2s; }
+  .livro-card:hover .livro-link::after { transform: translateX(4px); }
+
+  /* ── PARCERIAS ── */
+  .parcerias {
+    background: var(--rose-blush);
+    padding: 80px 60px;
+  }
+
+  @media (max-width: 768px) { .parcerias { padding: 60px 28px; } }
+
+  .parcerias-inner { max-width: 860px; margin: 0 auto; }
+
+  .parcerias-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin: 48px 0;
+    background: var(--parchment);
+  }
+
+  @media (max-width: 560px) { .parcerias-grid { grid-template-columns: 1fr; } }
+
+  .parceria-card {
+    background: var(--cream);
+    padding: 32px 28px;
+  }
+
+  .parceria-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .parceria-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .parceria-desc {
+    font-size: 13px;
+    color: var(--warm-gray);
+    line-height: 1.7;
+  }
+
+  .parceria-price {
+    margin-top: 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  /* ── CONTATO ── */
+  .contato {
+    background: var(--ink);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contato::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(184,92,110,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) { .contato { padding: 60px 28px; } }
+
+  .contato-inner { max-width: 560px; margin: 0 auto; position: relative; }
+
+  .contato-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .contato-title em { font-style: italic; color: var(--rose); }
+
+  .contato-desc {
+    font-size: 15px;
+    color: rgba(250,246,243,0.5);
+    line-height: 1.8;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .contato-email {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 26px);
+    font-style: italic;
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 4px;
+    transition: color 0.2s;
+    margin-bottom: 48px;
+  }
+
+  .contato-email:hover { color: var(--rose); }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(250,246,243,0.6);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .social-link:hover {
+    border-color: var(--rose);
+    color: var(--cream);
+  }
+
+  .divider-rose {
+    width: 40px;
+    height: 2px;
+    background: var(--rose);
+    margin: 24px auto;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--parchment);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 768px) { footer { padding: 28px; flex-direction: column; text-align: center; } }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-link {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-link:hover { color: var(--rose); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s, backdrop-filter 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(28,20,16,0.92);
+    backdrop-filter: blur(12px);
+  }
+
+  @media (max-width: 768px) { nav { padding: 16px 24px; } }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  @media (max-width: 560px) { .nav-links { display: none; } }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(250,246,243,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 1px;
+    background: var(--rose);
+    color: white;
+    padding: 9px 18px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--rose-deep); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Sara do Nascimento</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#livros">Livros</a></li>
+    <li><a href="#parcerias">Parcerias</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Contato</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Escritora · Ilustradora · Criadora</div>
+    <h1 class="hero-name">
+      Sara do
+      <em>Nascimento</em>
+    </h1>
+    <p class="hero-desc">
+      <strong>25 cirurgias, dois livros, uma fé absurda.</strong><br>
+      Transformo dor em graça — e acredito que tudo,<br>absolutamente tudo, é graça.
+    </p>
+    <div class="hero-cta">
+      <a href="#parcerias" class="btn btn-primary">Parcerias</a>
+      <a href="#livros" class="btn btn-outline">Meus Livros</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner">
+      <div class="hero-image-placeholder">
+        <div class="monogram">SN</div>
+        <div class="hero-image-note">Adicione sua foto aqui</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-text">
+    <div class="section-eyebrow fade-in">Quem é Sara</div>
+    <h2 class="section-title fade-in">A ferida que<br><em>virou voz</em></h2>
+    <p class="body-text fade-in">
+      Sara do Nascimento é escritora, ilustradora e criadora de conteúdo que une <strong>literatura, arte, fé e vida real</strong> numa presença digital autêntica e de alta identificação.
+    </p>
+    <p class="body-text fade-in">
+      Sua trajetória inclui mais de 25 cirurgias no rosto — e é exatamente essa história de reconstrução e beleza encontrada no lugar da dor que torna sua audiência profundamente leal.
+    </p>
+    <p class="body-text fade-in">
+      Influencer do programa <strong>#LOREALISTARBR</strong> da L'Oréal Paris Brasil. Autora de "Pó de Sol", "Alexia no Dicionário" e "Ninhos".
+    </p>
+  </div>
+  <div class="sobre-quote">
+    <div class="quote-block fade-in">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">
+        Não estou aqui pra parecer que nunca sofri. Estou aqui porque sofri — e encontrei graça no meio disso. E acredito que você também pode.
+      </p>
+      <div class="quote-author">— Sara do Nascimento</div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="numeros">
+  <div class="section-eyebrow fade-in">Presença Digital</div>
+  <h2 class="section-title fade-in" style="max-width:500px;margin:0 auto;">Números que<br><em>representam pessoas</em></h2>
+  <div class="numeros-grid">
+    <div class="numero-card fade-in">
+      <div class="numero-val">35,1k</div>
+      <div class="numero-label">Seguidores no TikTok</div>
+    </div>
+    <div class="numero-card fade-in">
+      <div class="numero-val">9k</div>
+      <div class="numero-label">Seguidores no Instagram</div>
+    </div>
+    <div class="numero-card fade-in">
+      <div class="numero-val">295k</div>
+      <div class="numero-label">Curtidas no TikTok</div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVROS -->
+<section class="livros" id="livros">
+  <div class="livros-inner">
+    <div class="section-eyebrow fade-in" style="color:var(--gold);">Obras</div>
+    <h2 class="section-title fade-in" style="color:var(--cream);">Meus <em style="color:var(--rose);">livros</em></h2>
+    <div class="livros-grid" style="grid-template-columns:1fr 1fr 1fr;">
+      <a href="https://maria-de-lua.catalog.yampi.io" target="_blank" class="livro-card">
+        <span class="livro-tag">Crônicas</span>
+        <div class="livro-title">Pó de Sol</div>
+        <div class="livro-desc">Crônicas divididas em três movimentos: a beleza de ser quem é, arte e dor. Um livro que não explica — ilumina.</div>
+        <div class="livro-link">Comprar</div>
+      </a>
+      <a href="https://maria-de-lua.catalog.yampi.io" target="_blank" class="livro-card">
+        <span class="livro-tag">Ficção</span>
+        <div class="livro-title">Alexia no Dicionário</div>
+        <div class="livro-desc">Uma adolescente que perdeu a memória e os pais tenta se reconstruir palavra por palavra. Uma história sobre identidade e recomeço.</div>
+        <div class="livro-link">Comprar</div>
+      </a>
+      <a href="https://maria-de-lua.catalog.yampi.io" target="_blank" class="livro-card">
+        <span class="livro-tag">Infantil</span>
+        <div class="livro-title">Ninhos</div>
+        <div class="livro-desc">Um livro sobre autoestima e reconhecer o que causa dor — para crianças que precisam aprender que seus sentimentos têm nome.</div>
+        <div class="livro-link">Comprar</div>
+      </a>
+    </div>
+    <div style="margin-top:32px;" class="fade-in">
+      <a href="https://maria-de-lua.catalog.yampi.io" target="_blank" class="btn btn-outline" style="display:inline-block;">Ver todos os produtos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARCERIAS -->
+<section class="parcerias" id="parcerias">
+  <div class="parcerias-inner">
+    <div class="section-eyebrow fade-in">Para marcas</div>
+    <h2 class="section-title fade-in">Trabalhe<br><em>comigo</em></h2>
+    <p class="body-text fade-in" style="max-width:560px;">
+      Não vendo alcance. Vendo narrativa — e narrativa é o que faz marcas serem lembradas. Minha audiência lê legenda, assiste até o fim e confia no que recomendo.
+    </p>
+    <div class="parcerias-grid">
+      <div class="parceria-card fade-in">
+        <div class="parceria-icon">🎬</div>
+        <div class="parceria-title">Reels & TikToks</div>
+        <div class="parceria-desc">Vídeos autorais com narrativa. Seu produto integrado na história, não interrompendo.</div>
+        <div class="parceria-price">A partir de R$1.000</div>
+      </div>
+      <div class="parceria-card fade-in">
+        <div class="parceria-icon">📸</div>
+        <div class="parceria-title">Feed + Stories</div>
+        <div class="parceria-desc">Conteúdo de longa duração no feed com stories de link. Presença próxima que converte.</div>
+        <div class="parceria-price">A partir de R$1.000</div>
+      </div>
+      <div class="parceria-card fade-in">
+        <div class="parceria-icon">✍️</div>
+        <div class="parceria-title">Pacote Completo</div>
+        <div class="parceria-desc">Reels + feed + stories + menção nos destaques. Para marcas que querem presença real.</div>
+        <div class="parceria-price">Sob consulta</div>
+      </div>
+    </div>
+    <div class="fade-in" style="background:white;padding:28px 32px;margin-top:3px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+      <div>
+        <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);margin-bottom:6px;">Parceira recorrente</div>
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--ink);">L'Oréal Paris Brasil</div>
+        <div style="font-size:13px;color:var(--warm-gray);margin-top:4px;">Creator #LOREALISTARBR desde 2024</div>
+      </div>
+      <a href="#contato" class="btn btn-primary">Quero uma proposta</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato-inner">
+    <div class="section-eyebrow fade-in" style="color:var(--gold);">Vamos conversar</div>
+    <h2 class="contato-title fade-in">Entre em<br><em>contato</em></h2>
+    <p class="contato-desc fade-in">
+      Para propostas de parceria, projetos editoriais<br>ou qualquer colaboração que faça sentido.
+    </p>
+    <div class="divider-rose"></div>
+    <!-- SUBSTITUA pelo seu e-mail real -->
+    <a href="mailto:saradonascimento.loja@gmail.com" class="contato-email fade-in">saradonascimento.loja@gmail.com</a>
+    <div class="social-links fade-in">
+      <a href="https://instagram.com/sara.do.nascimento" target="_blank" class="social-link">
+        Instagram
+      </a>
+      <a href="https://tiktok.com/@sara.do.nascimento" target="_blank" class="social-link">
+        TikTok
+      </a>
+      <a href="https://maria-de-lua.catalog.yampi.io" target="_blank" class="social-link">
+        Loja
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Sara do Nascimento</div>
+  <div class="footer-links">
+    <a href="#sobre" class="footer-link">Sobre</a>
+    <a href="#livros" class="footer-link">Livros</a>
+    <a href="#parcerias" class="footer-link">Parcerias</a>
+    <a href="#contato" class="footer-link">Contato</a>
+  </div>
+  <div style="font-size:11px;color:var(--warm-gray);">© 2026</div>
+</footer>
+
+<script>
+  // Scroll nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
